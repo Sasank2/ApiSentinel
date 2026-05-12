@@ -19,6 +19,7 @@ public class HealthCheckService {
         long startTime = System.currentTimeMillis();
         Status status;
         String errorMessage = null;
+        int statusCode;
 
         try {
             URL url = new URL(api.getUrl());
@@ -28,7 +29,7 @@ public class HealthCheckService {
             conn.setConnectTimeout(api.getTimeoutMs());
             conn.setReadTimeout(api.getTimeoutMs());
 
-            int statusCode = conn.getResponseCode();
+            statusCode = conn.getResponseCode();
             if(statusCode >= 200 && statusCode < 300){
                 status = Status.UP;
             }else {
@@ -38,6 +39,7 @@ public class HealthCheckService {
 
         } catch (Exception e) {
             status = Status.DOWN;
+            statusCode = -1;
             errorMessage = e.getMessage();
         }
 
@@ -47,6 +49,7 @@ public class HealthCheckService {
         HealthLog log = new HealthLog();
         log.setApiId(api.getId());
         log.setStatus(status);
+        log.setStatusCode(statusCode);
         log.setLatencyMs(latencyMs);
         log.setTimestamp(
             Instant.ofEpochMilli(startTime)

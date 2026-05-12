@@ -18,13 +18,16 @@ public class HealthLogRepository {
     public List<HealthLog> findByApiId(Long apiId){
         List<HealthLog> result = new ArrayList<>();
         for(HealthLog log : healthLogs){
-            if(apiId.equals(log.getApi())){
+            if(apiId.equals(log.getApiId())){
                 result.add(log);
             }
         }
         return result;
     }
 
+    public List<HealthLog> findAll(){
+        return healthLogs;
+    }
 
     
 }
